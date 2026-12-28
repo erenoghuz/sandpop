@@ -1,0 +1,5 @@
+# Derleme çıktısı: hazır exe depoya değil, Releases bölümüne konur
+*.exe
+
+# Kişisel ayarlar
+Sandpop.ini
