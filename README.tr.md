@@ -70,7 +70,7 @@ Kodun tamamı tek dosyada: [Sandpop.cs](Sandpop.cs). Saatin çizimi, simgesi ve 
 
 ## Nasıl yapıldı
 
-Fikir ve kararlar benim. Kodu ve bu sayfayı Anthropic'in yapay zekâsı Claude ile birlikte hazırladım.
+Fikir ve kararlar benim. Kodu ve bu sayfayı Anthropic'in yapay zekâsı Claude ile birlikte hazırladım. Deneyip kontrol eden de benim.
 
 ## Lisans
 
