@@ -48,7 +48,7 @@ Klavyende Copilot tuşu yoksa **Ayarlar → Kısayol** kısmından başka bir tu
 
 ## Bilmekte fayda var
 
-**Sabitlediğin pencereyi küçültürsen** saat de gizleniyor ama saymayı sürdürüyor, süre bitince ortaya çıkıyor. Daha önce geri getirmek istersen `Sandpop.exe` dosyasını yeniden aç. Pencereyi ya da uygulamayı kapatınca sabitleme unutuluyor.
+**Sabitlediğin pencereyi küçültürsen** saat de gizleniyor ama saymayı sürdürüyor, süre bitince pencereyi geri açıp onun üstünde ortaya çıkıyor. Daha önce geri getirmek istersen `Sandpop.exe` dosyasını yeniden aç. Pencereyi ya da uygulamayı kapatınca sabitleme unutuluyor.
 
 **Ayarların** exe'nin yanındaki `Sandpop.ini` dosyasında duruyor. Windows oraya yazmaya izin vermezse `%APPDATA%\Sandpop` klasörüne kaydediliyor.
 

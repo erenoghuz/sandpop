@@ -622,6 +622,12 @@ public class Pencere : Form
 
         if (durum == Durum.Akiyor && KalanSaniye <= 0)
         {
+            // Küçültülmüş pencere bir kez geri açılır; çalarken yeniden küçültülürse öyle kalır.
+            if (Sabitli && Native.IsIconic(hedef))
+            {
+                Native.BosTus();
+                Native.ShowWindowAsync(hedef, 9);   // SW_RESTORE; yanıt vermeyen pencere saati bekletmesin
+            }
             DurumaGec(Durum.Caliyor);
             gecisDenemesi = 10;
         }
@@ -807,15 +813,19 @@ public class Pencere : Form
     }
 
     // Başka masaüstündeki bir pencere öne getirilince Windows o masaüstüne geçer.
-    // Sabitli saatin penceresi öne gelir, saat zaten onun üstündedir; pencere küçültülmüşse saat tek başına gelir.
+    // Sabitli saatin penceresi öne gelir, saat zaten onun üstündedir; pencere geri açılamadıysa saat tek başına gelir.
     void OneGetir()
     {
         if (WindowState == FormWindowState.Minimized) WindowState = FormWindowState.Normal;
+        var one = Sabitli && !Native.IsIconic(hedef) ? hedef : Handle;
         Native.BosTus();   // arka plandaki uygulamanın öne geçmesine izin verdirir
+        // Pencere bazen masaüstü değişmeden etkinleşir. Zaten etkin olanı yeniden öne almak bir şey yapmaz;
+        // önce görev çubuğu etkinleştirilir ki Windows sonraki istekte masaüstünü değiştirsin.
+        if (Native.GetForegroundWindow() == one && !BuMasaustunde()) Native.SetForegroundWindow(Native.FindWindow("Shell_TrayWnd", null));
         uint pid, ben = Native.GetCurrentThreadId();
         uint on = Native.GetWindowThreadProcessId(Native.GetForegroundWindow(), out pid);
         bool bagli = on != 0 && on != ben && Native.AttachThreadInput(ben, on, true);
-        Native.SetForegroundWindow(Sabitli && !Native.IsIconic(hedef) ? hedef : Handle);
+        Native.SetForegroundWindow(one);
         if (bagli) Native.AttachThreadInput(ben, on, false);
     }
 
@@ -1654,6 +1664,7 @@ static class Native
     [DllImport("kernel32.dll")] public static extern uint GetCurrentThreadId();
     [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string sinif, string ad);
     [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
     [DllImport("user32.dll")] public static extern bool AttachThreadInput(uint a, uint b, bool bagla);
     [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
@@ -1676,6 +1687,7 @@ static class Native
     [DllImport("user32.dll")] public static extern IntPtr GetShellWindow();
     [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
     [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr h);
+    [DllImport("user32.dll")] public static extern bool ShowWindowAsync(IntPtr h, int nasil);
     [DllImport("user32.dll")] static extern bool IsZoomed(IntPtr h);
     [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out Kenarlar r);
     [DllImport("user32.dll")] static extern IntPtr SetThreadDpiAwarenessContext(IntPtr c);

@@ -48,7 +48,7 @@ The two ways of closing it are a little different: the trash can forgets the cou
 
 ## Good to know
 
-**If you minimize the window it's pinned to**, the hourglass hides too, but it keeps counting and shows up when the time is up. To get it back sooner, open `Sandpop.exe` again. The pin is forgotten when you close the window or the app.
+**If you minimize the window it's pinned to**, the hourglass hides too, but it keeps counting and when the time is up it restores the window and shows up on top of it. To get it back sooner, open `Sandpop.exe` again. The pin is forgotten when you close the window or the app.
 
 **Your settings** are saved in a file called `Sandpop.ini`, next to the exe. If Windows doesn't allow writing there, they go to `%APPDATA%\Sandpop`.
 
