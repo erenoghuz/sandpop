@@ -12,7 +12,7 @@ Süreyi kurup saate tıklıyorsun, kum akmaya başlıyor. Süre bitince saat sal
 
 <p align="center"><img src="docs/masaustu.gif" alt="Çizim animasyon: 1. masaüstünde süre kurulur, 2. masaüstünde tam ekran video açılır, süre bitince görüntü sallanan saatin olduğu 1. masaüstüne döner"></p>
 
-İstersen saati bir pencereye de sabitleyebiliyorsun. O zaman pencereyle birlikte taşınıyor, önüne başka bir pencere gelince onunla birlikte arkada kalıyor. Süre bitince yine öne çıkıyor:
+İstersen saati bir pencereye de sabitleyebiliyorsun. O zaman pencereyle birlikte taşınıyor, önüne başka bir pencere gelince onunla birlikte arkada kalıyor. Süre bitince yine öne çıkıyor. O sırada başka bir masaüstündeysen pencere de onunla birlikte öne geliyor:
 
 <p align="center"><img src="docs/sabitle.gif" alt="Çizim animasyon: saat Notlar penceresine sabitlenir, onunla birlikte taşınır, tarayıcının arkasında kalır, süre bitince sallanarak öne çıkar"></p>
 

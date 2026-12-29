@@ -807,6 +807,7 @@ public class Pencere : Form
     }
 
     // Başka masaüstündeki bir pencere öne getirilince Windows o masaüstüne geçer.
+    // Sabitli saatin penceresi öne gelir, saat zaten onun üstündedir; pencere küçültülmüşse saat tek başına gelir.
     void OneGetir()
     {
         if (WindowState == FormWindowState.Minimized) WindowState = FormWindowState.Normal;
@@ -814,7 +815,7 @@ public class Pencere : Form
         uint pid, ben = Native.GetCurrentThreadId();
         uint on = Native.GetWindowThreadProcessId(Native.GetForegroundWindow(), out pid);
         bool bagli = on != 0 && on != ben && Native.AttachThreadInput(ben, on, true);
-        Native.SetForegroundWindow(Handle);
+        Native.SetForegroundWindow(Sabitli && !Native.IsIconic(hedef) ? hedef : Handle);
         if (bagli) Native.AttachThreadInput(ben, on, false);
     }
 

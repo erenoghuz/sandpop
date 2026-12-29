@@ -12,7 +12,7 @@ You set a time, click it, and the sand starts to fall. When the time is up, the 
 
 <p align="center"><img src="docs/masaustu.gif" alt="Animated drawing: the timer is set on desktop 1, a video plays full screen on desktop 2, and when time is up the view returns to desktop 1, where the hourglass shakes"></p>
 
-You can also pin it to a window. It then moves with that window and goes behind other windows along with it, but it still comes to the front when the time is up:
+You can also pin it to a window. It then moves with that window and goes behind other windows along with it, but it still comes to the front when the time is up. If you're on another virtual desktop at that moment, the window comes to the front with it:
 
 <p align="center"><img src="docs/sabitle.gif" alt="Animated drawing: the hourglass is pinned to a Notes window, moves with it, disappears behind a browser window, and comes to the front shaking when time is up"></p>
 
