@@ -68,6 +68,10 @@ powershell -ExecutionPolicy Bypass -File derle.ps1
 
 Kodun tamamı tek dosyada: [Sandpop.cs](Sandpop.cs). Saatin çizimi, simgesi ve alarm sesleri de kodla üretiliyor.
 
+## Nasıl yapıldı
+
+Fikir ve kararlar benim. Kodu ve bu sayfayı Anthropic'in yapay zekâsı Claude ile birlikte hazırladım.
+
 ## Lisans
 
 [MIT](LICENSE). İstediğin gibi kullan, değiştir, paylaş. Yalnızca lisans metnini yanında tut.

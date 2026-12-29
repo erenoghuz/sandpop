@@ -68,6 +68,10 @@ powershell -ExecutionPolicy Bypass -File derle.ps1
 
 Everything is in one file, [Sandpop.cs](Sandpop.cs). The hourglass, the icon and the alarm sounds are all made in code. The names and comments are in Turkish.
 
+## How it was made
+
+The idea and the decisions are mine. I made the code and this page together with Claude, Anthropic's AI.
+
 ## License
 
 [MIT](LICENSE). Use it, change it, share it. Just keep the license text with it.
